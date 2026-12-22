@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharmshala Seva | Seva • Sanskar • Samarpan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fcfaf7; color: #2d241e; line-height: 1.6; }
+    
+    header { background: #d94e1f; color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .logo h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 8px; }
+    .logo p { font-size: 0.75rem; opacity: 0.9; }
+    nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.95rem; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+
+    .hero { background: linear-gradient(135deg, #4e342e 0%, #3e2723 100%); color: white; text-align: center; padding: 90px 20px; }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: 0 auto 25px; font-size: 1.05rem; color: #f1e8e1; }
+    .btn-primary { background: #f57c00; color: white; padding: 12px 26px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.3s; }
+    .btn-primary:hover { background: #e65100; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: -40px auto 50px; padding: 0 20px; }
+    .feature-card { background: white; padding: 25px 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 4px solid #f57c00; }
+    .feature-card .icon { font-size: 2rem; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 1.1rem; margin-bottom: 5px; }
+    .feature-card p { font-size: 0.85rem; color: #666; }
+
+    .section { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; }
+    .section-title { text-align: center; color: #b73e15; font-size: 1.9rem; margin-bottom: 10px; }
+    .section-subtitle { text-align: center; color: #666; margin-bottom: 35px; }
+    
+    .city-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+    .city-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.07); transition: transform 0.2s; border: 1px solid #eee; display: flex; flex-direction: column; justify-content: space-between; }
+    .city-card:hover { transform: translateY(-5px); }
+    .city-banner { background: #fff3e6; padding: 20px; text-align: center; border-bottom: 1px solid #ffe0c2; }
+    .city-banner span { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+    .city-banner small { color: #d94e1f; font-weight: bold; letter-spacing: 1px; }
+    .city-body { padding: 20px; }
+    .city-body h3 { font-size: 1.25rem; margin-bottom: 8px; color: #2d241e; }
+    .city-body p { font-size: 0.9rem; color: #555; margin-bottom: 18px; }
+    .btn-card { width: 100%; background: #d94e1f; color: white; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
+    .btn-card:hover { background: #b73e15; }
+
+    .contact-box { background: #fff; padding: 40px 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 25px; }
+    .contact-item { background: #fcfaf7; padding: 20px; border-radius: 8px; border: 1px solid #eee; }
+    .contact-item h4 { color: #d94e1f; margin-bottom: 6px; }
+    .contact-item a { color: #2d241e; text-decoration: none; font-weight: 500; }
+
+    footer { background: #2d241e; color: #ccc; text-align: center; padding: 25px 15px; font-size: 0.85rem; }
+
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); overflow-y: auto; padding: 20px; }
+    .modal-content { background: #fff; margin: 30px auto; padding: 25px; border-radius: 12px; max-width: 750px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .close-btn { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #666; cursor: pointer; }
+    .close-btn:hover { color: #000; }
+    .modal-header { border-bottom: 2px solid #f57c00; padding-bottom: 12px; margin-bottom: 20px; }
+    .modal-header h2 { color: #d94e1f; font-size: 1.6rem; }
+    
+    .dharmshala-item { background: #fcfaf7; border: 1px solid #e6dcd2; border-left: 5px solid #d94e1f; border-radius: 8px; padding: 18px; margin-bottom: 18px; }
+    .dharmshala-item h3 { color: #2d241e; font-size: 1.2rem; margin-bottom: 8px; }
+    .dharmshala-info { font-size: 0.92rem; color: #444; margin-bottom: 6px; }
+    .dharmshala-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-sm { padding: 8px 14px; border-radius: 5px; font-size: 0.85rem; font-weight: bold; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-upi { background: #2e7d32; color: white; }
+    .btn-copy { background: #ef6c00; color: white; }
+    .btn-call { background: #1565c0; color: white; }
+    .btn-map { background: #5d4037; color: white; }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 10px; }
+      nav a { margin: 0 10px; }
+      .hero h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>ॐ Dharmshala Seva</h1>
+      <p>Seva • Sanskar • Samarpan</p>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#dharmshalas">Dharmshalas</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Aapka Sahayog, Sabke Liye Aashray</h2>
+    <p>Bharat ki dharmshalayon ko sahyog dekar, yatriyon, garibon aur zaruratmand logon ke liye suvidha aur seva pradan karna hi hamara lakshya hai.</p>
+    <a href="#dharmshalas" class="btn-primary">♥ Dharmshala Chunein & Donate Karein →</a>
+  </section>
+
+  <section class="features" id="about">
+    <div class="feature-card">
+      <div class="icon">🛕</div>
+      <h3>Dharmshala Network</h3>
+      <p>Pure Bharat Me</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">👨‍👩‍👧</div>
+      <h3>Sabke Liye Seva</h3>
+      <p>Yatri, Garib, Zaruratmand</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🤝</div>
+      <h3>Aapka Yogdan</h3>
+      <p>Badi Seva Mein Badalta Hai</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🌱</div>
+      <h3>Behtar Kal</h3>
+      <p>Seva Se Samriddhi</p>
+    </div>
+  </section>
+
+  <section class="section" id="dharmshalas">
+    <h2 class="section-title">Hamari Pramukh Dharmshalayen</h2>
+    <p class="section-subtitle">Kisi bhi shahar par click karke wahan ki sabhi Dharmshalaon ke naam, location, contact number aur donation details dekhein:</p>
+
+    <div class="city-grid">
+      <div class="city-card">
+        <div class="city-banner">
+          <span>🛕</span>
+          <small>VARANASI, UP</small>
+        </div>
+        <div class="city-body">
+          <h3>Varanasi Dharmshalayen</h3>
+          <p>Kashi Vishwanath, Godowlia aur Bulanala ke paas sthit pramukh dharmshalayen.</p>
+          <button class="btn-card" onclick="openCityModal('varanasi')">Varanasi List Kholein →</button>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-banner">
+          <span>🚩</span>
+          <small>AYODHYA, UP</small>
+        </div>
+        <div class="city-body">
+          <h3>Ayodhya Dharmshalayen</h3>
+          <p>Shri Ram Janmabhoomi, Ramkot aur Naya Ghat ke paas yatriyon ke liye aashray.</p>
+          <button class="btn-card" onclick="openCityModal('ayodhya')">Ayodhya List Kholein →</button>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-banner">
+          <span>🕉️</span>
+          <small>GORAKHPUR, UP</small>
+        </div>
+        <div class="city-body">
+          <h3>Gorakhpur Dharmshalayen</h3>
+          <p>Gorakhnath Mandir, Surajkund aur Station ke paas yatriyon ki seva.</p>
+          <button class="btn-card" onclick="openCityModal('gorakhpur')">Gorakhpur List Kholein →</button>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-banner">
+          <span>🦚</span>
+          <small>MATHURA, UP</small>
+        </div>
+        <div class="city-body">
+          <h3>Mathura Dharmshalayen</h3>
+          <p>Shri Krishna Janmabhoomi, Bangali Ghat aur Vrindavan marg ki dharmshalayen.</p>
+          <button class="btn-card" onclick="openCityModal('mathura')">Mathura List Kholein →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-box">
+      <h2 class="section-title">Contact Us</h2>
+      <p>Kisi bhi sahayata ya dharmshala jankari ke liye seedhe sampark karein</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h4>☎ Varanasi / Ayodhya Helpdesk</h4>
+          <p><a href="tel:+919455817037">+91 94558 17037</a></p>
+        </div>
+        <div class="contact-item">
+          <h4>✉ Email Us</h4>
+          <p><a href="mailto:seva@dharmshalaseva.org">seva@dharmshalaseva.org</a></p>
+        </div>
+        <div class="contact-item">
+          <h4>📍 Pramukh Kendra</h4>
+          <p>Ayodhya & Varanasi, Uttar Pradesh, India</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Dharmshala Seva | Seva • Sanskar • Samarpan</p>
+  </footer>
+
+  <div id="dharmshalaModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <div class="modal-header">
+        <h2 id="modalCityTitle">Shahar ki Dharmshalayen</h2>
+        <p style="font-size:0.9rem; color:#666;">Neeche di gayi kisi bhi dharmshala mein seedhe call karein, location dekhein ya seva sahyog bhejein:</p>
+      </div>
+      <div id="modalDharmshalaList"></div>
+    </div>
+  </div>
+
+  <script>
+    const dharmshalaData = {
+      varanasi: {
+        title: "🛕 Varanasi Ki Pramukh Dharmshalayen",
+        list: [
+          {
+            name: "1. Shree Maheshwari Dharmshala",
+            location: "K 62/98 Bulanala Road, Karnghanta, Near Saptsagar, Varanasi, UP - 221001",
+            phone: "+919455817037",
+            upi: "maheshwariseva.vns@okicici"
+          },
+          {
+            name: "2. Shree Purushottam Bhagwan Dharmshala",
+            location: "D47/205, Ramapura, Near Godowlia Girjaghar Crossing, Varanasi, UP - 221001",
+            phone: "+918604568260",
+            upi: "purushottamseva.vns@oksbi"
+          },
+          {
+            name: "3. Sardar Vallabhbhai Patel Dharmshala",
+            location: "Vijay Nagar Colony, Chetganj, Varanasi, UP - 221002",
+            phone: "+917597311868",
+            upi: "patelseva.vns@okaxis"
+          }
+        ]
+      },
+      ayodhya: {
+        title: "🚩 Ayodhya Ki Pramukh Dharmshalayen",
+        list: [
+          {
+            name: "1. Birla Dharmshala (Birla Mandir Complex)",
+            location: "Rampath Marg, Near Ram Janmabhoomi, Ayodhya, UP - 224123",
+            phone: "05278232252",
+            upi: "birlaseva.ayodhya@oksbi"
+          },
+          {
+            name: "2. Madhav Bhavan Seva Nyas",
+            location: "Near Dashrath Mahal, Ramkot, Ayodhya, UP - 224123",
+            phone: "05278232330",
+            upi: "madhavbhavan.ayodhya@okicici"
+          },
+          {
+            name: "3. Kanak Bhawan Seva Trust Dharmshala",
+            location: "Near Kanak Bhawan, Ramkot, Ayodhya, UP - 224123",
+            phone: "05278232014",
+            upi: "kanakbhawan.ayodhya@okaxis"
+          },
+          {
+            name: "4. Saryu Teerth Yatri Ashram",
+            location: "Naya Ghat, Saryu Riverfront, Ayodhya, UP - 224123",
+            phone: "05278232880",
+            upi: "saryuteerth.ayodhya@oksbi"
+          }
+        ]
+      },
+      gorakhpur: {
+        title: "🕉️ Gorakhpur Ki Pramukh Dharmshalayen",
+        list: [
+          {
+            name: "1. Ramjanki Dharmshala",
+            location: "Railway Gate No. 116A, Gokul Apartment South, Humayupur North, Gorakhpur, UP - 273001",
+            phone: "+919455605706",
+            upi: "ramjankiseva.gkp@oksbi"
+          },
+          {
+            name: "2. Sant Nirankari Satsang Bhawan",
+            location: "Netaji Subhas Chandra Bose Nagar Colony, Surajkund Colony, Gorakhpur, UP - 273015",
+            phone: "+919452972879",
+            upi: "nirankariseva.gkp@okicici"
+          },
+          {
+            name: "3. Gorakhnath Mandir Dharmshala",
+            location: "Gorakhnath Temple Campus, Gorakhpur-Belipar Road, Gorakhpur, UP - 273015",
+            phone: "+915512255453",
+            upi: "gorakhnathseva.gkp@oksbi"
+          }
+        ]
+      },
+      mathura: {
+        title: "🦚 Mathura Ki Pramukh Dharmshalayen",
+        list: [
+          {
+            name: "1. Laxmi Bhawan Dharamshala",
+            location: "Behind Police Chowki, Bangali Ghat, Mathura, UP - 281001",
+            phone: "+918791294749",
+            upi: "laxmibhawan.mathura@okaxis"
+          },
+          {
+            name: "2. Shri Ji Baba Dharamshala",
+            location: "NH2-Bhuteshwar Road, Near Krishna Janmabhoomi, Mathura, UP - 281001",
+            phone: "+919837041921",
+            upi: "shrijibaba.mathura@oksbi"
+          },
+          {
+            name: "3. Jaipuriya Bhawan Dharmshala",
+            location: "Near Banke Bihari Temple, Vrindavan Marg, Mathura, UP - 281121",
+            phone: "+918076786032",
+            upi: "jaipuriyaseva.mathura@okicici"
+          }
+        ]
+      }
+    };
+
+    function openCityModal(cityKey) {
+      const city = dharmshalaData[cityKey];
+      document.getElementById("modalCityTitle").innerText = city.title;
+      
+      let html = "";
+      city.list.forEach(item => {
+        const upiUrl = `upi://pay?pa=${item.upi}&pn=${encodeURIComponent(item.name)}&cu=INR`;
+        
+        html += `
+          <div class="dharmshala-item">
+            <h3>${item.name}</h3>
+            <p class="dharmshala-info"><strong>📍 Location / Pata:</strong> ${item.location}</p>
+            <p class="dharmshala-info"><strong>☎ Contact Number:</strong> ${item.phone}</p>
+            <p class="dharmshala-info"><strong>♥ Seva Sahyog (UPI):</strong> ${item.upi}</p>
+            <div class="dharmshala-actions">
+              <a href="tel:${item.phone}" class="btn-sm btn-call">📞 Call Karein</a>
+              <a href="${upiUrl}" class="btn-sm btn-upi">📱 UPI Donate</a>
+              <button class="btn-sm btn-copy" onclick="copyUpi('${item.upi}')">📋 UPI Copy</button>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("modalDharmshalaList").innerHTML = html;
+      document.getElementById("dharmshalaModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("dharmshalaModal").style.display = "none";
+    }
+
+    function copyUpi(upiId) {
+      navigator.clipboard.writeText(upiId);
+      alert("UPI ID Copy ho gayi hai: " + upiId);
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("dharmshalaModal");
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
